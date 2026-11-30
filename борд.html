@@ -1,0 +1,173 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Отчёт о готовности Satu Melasti</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: read-only investor report. Headline percentage, unit tiles, section summary, then section matrices. Data is a snapshot embedded below. */
+:root{
+  --bg:#eef0ee; --surface:#ffffff; --surface-2:#f5f6f4; --ink:#17201e; --muted:#5a6863; --line:#d9dfdb;
+  --accent:#0d5a55;
+  --s-open:#e7eae8; --s-open-ink:#6b7975;
+  --s-work:#f6dd96; --s-work-ink:#6e4c00;
+  --s-pay:#f4b9a8; --s-pay-ink:#8a2410;
+  --s-urg:#d9c8f7; --s-urg-ink:#4a2596;
+  --s-done:#9fd3b0; --s-done-ink:#14512c;
+  --s-na:#ffffff; --s-na-ink:#a3b0ab;
+  --shadow:0 1px 2px rgba(20,32,29,.06),0 4px 14px rgba(20,32,29,.05);
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111816; --surface:#18211f; --surface-2:#1e2826; --ink:#e7ecea; --muted:#9aaaa4; --line:#2c3835;
+  --accent:#5fb8ae;
+  --s-open:#26312e; --s-open-ink:#93a29d;
+  --s-work:#5a4513; --s-work-ink:#f5d37a;
+  --s-pay:#6a2a1c; --s-pay-ink:#ffc2ae;
+  --s-urg:#3b2a63; --s-urg-ink:#dccbff;
+  --s-done:#1f5a38; --s-done-ink:#b9ecc9;
+  --s-na:#18211f; --s-na-ink:#56645f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.22);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111816; --surface:#18211f; --surface-2:#1e2826; --ink:#e7ecea; --muted:#9aaaa4; --line:#2c3835;
+  --accent:#5fb8ae;
+  --s-open:#26312e; --s-open-ink:#93a29d;
+  --s-work:#5a4513; --s-work-ink:#f5d37a;
+  --s-pay:#6a2a1c; --s-pay-ink:#ffc2ae;
+  --s-urg:#3b2a63; --s-urg-ink:#dccbff;
+  --s-done:#1f5a38; --s-done-ink:#b9ecc9;
+  --s-na:#18211f; --s-na-ink:#56645f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.22);
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .wrap{padding-block:22px 8px;display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-family:var(--f-display);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:30px;line-height:1.1;margin:2px 0 0;text-wrap:balance}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+@media (max-width:560px){.hero{grid-template-columns:1fr}}
+.pct{font-family:var(--f-display);font-weight:700;font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+.pct small{font-size:16px;font-weight:500;color:var(--muted);margin-left:6px}
+.hero-r{display:flex;flex-direction:column;gap:8px;min-width:0}
+.bar{height:10px;border-radius:5px;background:var(--s-open);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.facts{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.facts b{color:var(--ink);font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+main .wrap{padding-block:10px 56px;display:flex;flex-direction:column;gap:18px}
+h2{font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.units{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media (max-width:620px){.units{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ut{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.ut .h{display:flex;justify-content:space-between;align-items:baseline}
+.ut .u{font-family:var(--f-mono);font-size:14px}
+.ut .p{font-family:var(--f-display);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.ut .bar{height:6px}
+.secs{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.srow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 56px;gap:12px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.srow .n{font-weight:500;overflow-wrap:anywhere}
+.srow .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.sec-h{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:0;background:var(--surface-2);padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.sec-h .t{font-family:var(--f-display);font-size:17px;font-weight:600}
+.sec-h .m{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sec.closed .scroll{display:none}.sec.closed .sec-h{border-bottom:0}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:720px}
+th,td{border-bottom:1px solid var(--line);padding:0}
+tr:last-child th,tr:last-child td{border-bottom:0}
+thead th{font-family:var(--f-mono);font-size:11.5px;font-weight:500;color:var(--muted);padding:6px 2px;text-align:center}
+.nm{position:sticky;left:0;background:var(--surface);text-align:left;padding:7px 10px 7px 14px;font-size:14px;font-weight:500;min-width:190px;max-width:250px;border-right:1px solid var(--line);overflow-wrap:anywhere}
+thead .nm{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+td.c{padding:3px 2px;text-align:center}
+td.pc{text-align:right;padding-right:12px;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums;min-width:50px}
+.cell{height:26px;min-width:40px;border-radius:5px;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.cell.wide{justify-content:flex-start;padding:0 10px;min-width:130px;display:inline-flex}
+table.common{min-width:0}
+table.common .nm{position:static;min-width:0;max-width:none;width:100%}
+table.common td.c{white-space:nowrap}
+@media (max-width:560px){table.common .cell.wide{min-width:104px;padding:0 8px}table.common .nm{padding-left:12px;font-size:13.5px}}
+.cell.o{background:var(--s-open);color:var(--s-open-ink)}
+.cell.w{background:var(--s-work);color:var(--s-work-ink)}
+.cell.p{background:var(--s-pay);color:var(--s-pay-ink)}
+.cell.u{background:var(--s-urg);color:var(--s-urg-ink);font-size:10px}
+.cell.g{background:var(--s-done);color:var(--s-done-ink)}
+.cell.x{background:var(--s-na);color:var(--s-na-ink);border:1px dashed var(--line)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+footer{font-size:12.5px;color:var(--muted);padding-block:0 32px}
+</style>
+
+<header>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" id="eyebrow">Отчёт · обновлено 30.11.2026</div>
+      <h1>Satu Melasti · готовность отделки и наполнения</h1>
+    </div>
+    <div class="hero">
+      <div class="pct" id="pct">–</div>
+      <div class="hero-r">
+        <div class="bar" id="bar"></div>
+        <div class="facts" id="facts"></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section><h2>По виллам</h2><div class="units" id="units"></div></section>
+    <section><h2>По разделам</h2><div class="secs" id="secs"></div></section>
+    <section>
+      <h2>Детально</h2>
+      <div class="legend" id="legend"></div>
+    </section>
+    <div id="detail" style="display:flex;flex-direction:column;gap:12px"></div>
+  </div>
+</main>
+<footer><div class="wrap">Снимок статусов на 30.11.2026. Страница только для просмотра, обновляется по запросу.</div></footer>
+
+<script>
+(function(){
+"use strict";
+const DATA=[{"sec": "Подрядчики", "items": [{"n": "МЕП", "c": "ggggggwwwwww"}, {"n": "Окна, рамы, стекла", "c": "gggggooooooo"}, {"n": "Потолки", "c": "gpppppoooooo"}]}, {"sec": "Внутренние работы", "items": [{"n": "Штукатурка", "c": "gggggwwooooo"}, {"n": "Шпаклёвка", "c": "ggggwwoooooo"}, {"n": "Стяжка", "c": "ggggggwwoooo"}, {"n": "Покраска", "c": "gooooooooooo"}, {"n": "Декоративная штукатурка", "c": "gooooooooooo"}, {"n": "МЕП бокс-панели", "c": "gooooooooooo"}, {"n": "Лестницы, дерево", "c": "gooooooooooo"}, {"n": "Плитка, пол", "c": "gggggwoooooo"}, {"n": "Плитка, стены", "c": "gooooooooooo"}, {"n": "Стены, лайм-стоун ванны", "c": "gooooooooooo"}, {"n": "Потолки натяжные", "c": "gppooooooooo"}]}, {"sec": "Фасадные работы", "items": [{"n": "Штукатурка", "c": "gggggwwwoooo"}, {"n": "Балкон, калёное стекло", "c": "gooooooooooo"}, {"n": "Камень 30×60", "c": "ggggwooooooo"}, {"n": "Подшивка крыши", "c": "gwwooooooooo"}, {"n": "Покраска подшивки крыши", "c": "gooooooooooo"}, {"n": "Дерево, фасад", "c": "oooooooooooo"}]}, {"sec": "Бассейны", "items": [{"n": "МЕП", "c": "gwwwwwwwwwww"}, {"n": "Штукатурка", "c": "gggggggggwww"}, {"n": "Гидроизоляция", "c": "gggggggggwoo"}, {"n": "Плитка 10×10", "c": "gggwwooooooo"}, {"n": "Плитка 20×40", "c": "gwwwoooooooo"}, {"n": "МЕП: насосы, фильтры, лампы", "c": "wooooooooooo"}]}, {"sec": "Внешние работы", "items": [{"n": "Пулдек бангкирай/улин", "c": "pooooooooooo"}, {"n": "Вывод уровней дорог к проектным отметкам", "c": "wwwwwwwwwwww"}, {"n": "Зона бассейнов, бетон с уклоном и ступени", "c": "gooooooooooo"}, {"n": "Гаттер", "c": "wwwwwwwwwwww"}, {"n": "Дороги", "c": "oooooooooooo"}, {"n": "Озеленение и благоустройство", "c": "oooooooooooo"}, {"n": "Заборы вокруг вилл", "c": "gwoooooooooo"}, {"n": "Отделка заборов", "c": "gwoooooooooo"}, {"n": "Калитки входные", "c": "oooooooooooo"}, {"n": "Забор вокруг участка и въезд", "c": "oooooooooooo"}, {"n": "Молниезащита", "c": "uuuuuuuuuuuu"}, {"n": "Заземление", "c": "gwwwoooooooo"}, {"n": "Септик главный", "c": "uuuuuuuuuuuu"}, {"n": "Трассы труб к септикам", "c": "uuuuuuuuuuuu"}, {"n": "Генератор", "c": "oooooooooooo"}]}, {"sec": "Внешние сети", "items": [{"n": "Водоснабжение вилл PPR", "c": "uuuuuuuuuuuu"}, {"n": "Силовые кабели 1 фаза, трубы HDPE, автоматы", "c": "uuuuuuuuuuuu"}, {"n": "Внешнее освещение", "c": "oooooooooooo"}]}, {"sec": "Наполнение", "items": [{"n": "Лампы балконы", "c": "gooooooooooo"}, {"n": "LED", "c": "wooooooooooo"}, {"n": "Двери", "c": "wooooooooooo"}, {"n": "Зеркала", "c": "uooooooooooo"}, {"n": "Двери скрытого монтажа", "c": "gpoooooooooo"}, {"n": "Сантехника", "c": "gpoooooooooo"}, {"n": "Водонагреватель 150 л", "c": "gpoooooooooo"}, {"n": "Трапы", "c": "gpoooooooooo"}, {"n": "Сифоны", "c": "wpoooooooooo"}, {"n": "Душевые перегородки", "c": "uooooooooooo"}, {"n": "Унитазы", "c": "gpoooooooooo"}, {"n": "Ротанговые светильники", "c": "wooooooooooo"}, {"n": "Мойка кухня", "c": "wooooooooooo"}, {"n": "Стоячая раковина терраццо", "c": "gpoooooooooo"}, {"n": "Ванны", "c": "gpoooooooooo"}, {"n": "Шторы, карнизы", "c": "wooooooooooo"}, {"n": "Мебель", "c": "wpoopoopoooo"}, {"n": "Декор, карвин-панели", "c": "wpoopoopoooo"}, {"n": "Ковры", "c": "oooooooooooo"}, {"n": "Вазы", "c": "oooooooooooo"}, {"n": "Матрасы", "c": "pooooooooooo"}, {"n": "Постельное бельё, полотенца, халаты, тапочки", "c": "wooooooooooo"}, {"n": "Посуда: тарелки, вилки, стаканы, бокалы", "c": "oooooooooooo"}, {"n": "Солнечные лежаки, зонтики", "c": "oooooooooooo"}]}, {"sec": "Бытовая техника", "items": [{"n": "Холодильники", "c": "wpoopoopoooo"}, {"n": "Плиты индукционные", "c": "wpoopoopoooo"}, {"n": "Чайники", "c": "oooooooooooo"}, {"n": "Кофемашины, фены, телевизоры", "c": "oooooooooooo"}, {"n": "Кондиционеры", "c": "wpoooooooooo"}, {"n": "Вытяжные вентиляторы", "c": "gooooooooooo"}, {"n": "Модем, PoE-хаб, репитер", "c": "wooooooooooo"}, {"n": "Интернет, оптика", "c": "upoooooooooo"}, {"n": "Видеонаблюдение", "c": "oooooooooooo"}, {"n": "Счётчики PLN", "c": "uooooooooooo"}, {"n": "Огнетушители", "c": "oooooooooooo"}, {"n": "Датчики пожарной сигнализации", "c": "pooooooooooo"}]}, {"sec": "Стафф-рум", "items": [{"n": "Фасад: штукатурка", "c": "w"}, {"n": "Фасад: камень", "c": "u"}, {"n": "Окна, двери", "c": "u"}, {"n": "Подшивка крыши", "c": "u"}, {"n": "Плитка, пол", "c": "o"}, {"n": "Покраска стен", "c": "o"}, {"n": "МЕП", "c": "w"}, {"n": "Потолки гипс", "c": "u"}, {"n": "Фильтры промышленные", "c": "o"}]}, {"sec": "GWT", "items": [{"n": "МЕП", "c": "u"}, {"n": "Танки", "c": "u"}, {"n": "Крышка", "c": "o"}, {"n": "Насосная станция", "c": "u"}, {"n": "Пул-дек доска", "c": "o"}]}, {"sec": "Прочее", "items": [{"n": "Дип-клининг", "c": "o"}, {"n": "Передача в управляющую компанию", "c": "o"}, {"n": "SLF", "c": "o"}]}];
+const U=["А1","А2","А3","А4","А5","А6","А7","А8","А9","А10","В1","В2"];
+const NAME={o:"Не начато",u:"Срочно",w:"В работе",p:"Ждёт оплаты",g:"Готово",x:"Не требуется"};
+const SHORT={o:"—",u:"срочно",w:"идёт",p:"опл",g:"✓",x:"н/т"};
+const VAR={o:"--s-open",u:"--s-urg",w:"--s-work",p:"--s-pay",g:"--s-done",x:"--s-na"};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+const cells=it=>it.c.length===1?[it.c]:it.c.split("");
+function tally(a){const r={g:0,w:0,p:0,u:0,o:0,t:0};a.forEach(s=>{if(s==="x")return;r.t++;r[s]++;});return r;}
+const pct=r=>r.t?Math.round(r.g/r.t*100):0;
+function bar(node,r){node.replaceChildren();[["g"],["p"],["w"],["u"]].forEach(([k])=>{const i=el("i");i.style.width=(r.t?r[k]/r.t*100:0)+"%";i.style.background="var("+VAR[k]+")";node.append(i);});}
+const all=[];DATA.forEach(s=>s.items.forEach(it=>all.push(...cells(it))));const T=tally(all);
+document.getElementById("pct").innerHTML="";const P=document.getElementById("pct");P.append(document.createTextNode(pct(T)+"%"));P.append(el("small",null,"готово"));
+bar(document.getElementById("bar"),T);
+const F=document.getElementById("facts");[["g","Готово",T.g],["u","Срочно",T.u],["p","Ждёт оплаты",T.p],["w","В работе",T.w],["o","Не начато",T.o]].forEach(([k,l,n])=>{const s=el("span");const d=el("span","dot");d.style.background="var("+VAR[k]+")";s.append(d,document.createTextNode(l+": "));s.append(el("b",null,String(n)));F.append(s);});
+F.append(el("span",null,"всего работ: "+T.t));
+const UN=document.getElementById("units");
+U.forEach((u,i)=>{const a=[];DATA.forEach(s=>s.items.forEach(it=>{if(it.c.length===12)a.push(it.c[i]);}));const r=tally(a);
+  const t=el("div","ut");const h=el("div","h");h.append(el("span","u",u),el("span","p",pct(r)+"%"));const b=el("div","bar");bar(b,r);t.append(h,b);UN.append(t);});
+const SE=document.getElementById("secs");
+DATA.forEach(s=>{const a=[];s.items.forEach(it=>a.push(...cells(it)));const r=tally(a);const row=el("div","srow");const b=el("div","bar");bar(b,r);row.append(el("span","n",s.sec),b,el("span","v",pct(r)+"%"));SE.append(row);});
+const LG=document.getElementById("legend");["g","u","p","w","o"].forEach(k=>{const s=el("span");const d=el("span","dot");d.style.background="var("+VAR[k]+")";s.append(d,document.createTextNode(NAME[k]));LG.append(s);});
+const DT=document.getElementById("detail");
+DATA.forEach((s,si)=>{const a=[];s.items.forEach(it=>a.push(...cells(it)));const r=tally(a);
+  const box=el("section","sec"+(si>1?" closed":""));const h=el("button","sec-h");h.type="button";h.setAttribute("aria-expanded",String(si<=1));
+  h.append(el("span","t",s.sec),el("span","m",pct(r)+"% · "+s.items.length+" поз."));h.onclick=()=>{box.classList.toggle("closed");h.setAttribute("aria-expanded",String(!box.classList.contains("closed")));};
+  box.append(h);const sc=el("div","scroll");const tb=el("table");const th=el("thead"),hr=el("tr");hr.append(el("th","nm","Позиция"));
+  const common=s.items.every(it=>it.c.length===1);if(common)tb.className="common";
+  if(common)hr.append(el("th",null,"Статус"));else U.forEach(u=>hr.append(el("th",null,u)));hr.append(el("th",null,"%"));th.append(hr);tb.append(th);
+  const body=el("tbody");s.items.forEach(it=>{const tr=el("tr");const n=el("th","nm",it.n);n.scope="row";tr.append(n);
+    if(it.c.length===1){const td=el("td","c");td.style.textAlign="left";td.style.padding="3px 6px";const c=el("span","cell wide "+it.c,NAME[it.c]);td.append(c);tr.append(td);}
+    else cells(it).forEach((c,i)=>{const td=el("td","c");const d=el("div","cell "+c,SHORT[c]);d.title=U[i]+": "+NAME[c];td.append(d);tr.append(td);});
+    tr.append(el("td","pc",pct(tally(cells(it)))+"%"));body.append(tr);});
+  tb.append(body);sc.append(tb);box.append(sc);DT.append(box);});
+})();
+</script>
+
+</body></html>
