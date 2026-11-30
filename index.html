@@ -89,6 +89,10 @@ td.c{padding:3px 2px;text-align:center}
 td.pc{text-align:right;padding-right:12px;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums;min-width:50px}
 .cell{height:26px;min-width:40px;border-radius:5px;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
 .cell.wide{justify-content:flex-start;padding:0 10px;min-width:130px;display:inline-flex}
+table.common{min-width:0}
+table.common .nm{position:static;min-width:0;max-width:none;width:100%}
+table.common td.c{white-space:nowrap}
+@media (max-width:560px){table.common .cell.wide{min-width:104px;padding:0 8px}table.common .nm{padding-left:12px;font-size:13.5px}}
 .cell.o{background:var(--s-open);color:var(--s-open-ink)}
 .cell.w{background:var(--s-work);color:var(--s-work-ink)}
 .cell.p{background:var(--s-pay);color:var(--s-pay-ink)}
@@ -156,7 +160,7 @@ DATA.forEach((s,si)=>{const a=[];s.items.forEach(it=>a.push(...cells(it)));const
   const box=el("section","sec"+(si>1?" closed":""));const h=el("button","sec-h");h.type="button";h.setAttribute("aria-expanded",String(si<=1));
   h.append(el("span","t",s.sec),el("span","m",pct(r)+"% · "+s.items.length+" поз."));h.onclick=()=>{box.classList.toggle("closed");h.setAttribute("aria-expanded",String(!box.classList.contains("closed")));};
   box.append(h);const sc=el("div","scroll");const tb=el("table");const th=el("thead"),hr=el("tr");hr.append(el("th","nm","Позиция"));
-  const common=s.items.every(it=>it.c.length===1);
+  const common=s.items.every(it=>it.c.length===1);if(common)tb.className="common";
   if(common)hr.append(el("th",null,"Статус"));else U.forEach(u=>hr.append(el("th",null,u)));hr.append(el("th",null,"%"));th.append(hr);tb.append(th);
   const body=el("tbody");s.items.forEach(it=>{const tr=el("tr");const n=el("th","nm",it.n);n.scope="row";tr.append(n);
     if(it.c.length===1){const td=el("td","c");td.style.textAlign="left";td.style.padding="3px 6px";const c=el("span","cell wide "+it.c,NAME[it.c]);td.append(c);tr.append(td);}
