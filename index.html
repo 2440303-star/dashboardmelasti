@@ -11,6 +11,7 @@
   --s-open:#e7eae8; --s-open-ink:#6b7975;
   --s-work:#f6dd96; --s-work-ink:#6e4c00;
   --s-pay:#f4b9a8; --s-pay-ink:#8a2410;
+  --s-urg:#d9c8f7; --s-urg-ink:#4a2596;
   --s-done:#9fd3b0; --s-done-ink:#14512c;
   --s-na:#ffffff; --s-na-ink:#a3b0ab;
   --shadow:0 1px 2px rgba(20,32,29,.06),0 4px 14px rgba(20,32,29,.05);
@@ -24,6 +25,7 @@
   --s-open:#26312e; --s-open-ink:#93a29d;
   --s-work:#5a4513; --s-work-ink:#f5d37a;
   --s-pay:#6a2a1c; --s-pay-ink:#ffc2ae;
+  --s-urg:#3b2a63; --s-urg-ink:#dccbff;
   --s-done:#1f5a38; --s-done-ink:#b9ecc9;
   --s-na:#18211f; --s-na-ink:#56645f;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.22);
@@ -34,6 +36,7 @@
   --s-open:#26312e; --s-open-ink:#93a29d;
   --s-work:#5a4513; --s-work-ink:#f5d37a;
   --s-pay:#6a2a1c; --s-pay-ink:#ffc2ae;
+  --s-urg:#3b2a63; --s-urg-ink:#dccbff;
   --s-done:#1f5a38; --s-done-ink:#b9ecc9;
   --s-na:#18211f; --s-na-ink:#56645f;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.22);
@@ -84,11 +87,12 @@ thead th{font-family:var(--f-mono);font-size:11.5px;font-weight:500;color:var(--
 thead .nm{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.04em;font-size:12px}
 td.c{padding:3px 2px;text-align:center}
 td.pc{text-align:right;padding-right:12px;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums;min-width:50px}
-.cell{height:26px;min-width:36px;border-radius:5px;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.cell{height:26px;min-width:40px;border-radius:5px;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
 .cell.wide{justify-content:flex-start;padding:0 10px;min-width:130px;display:inline-flex}
 .cell.o{background:var(--s-open);color:var(--s-open-ink)}
 .cell.w{background:var(--s-work);color:var(--s-work-ink)}
 .cell.p{background:var(--s-pay);color:var(--s-pay-ink)}
+.cell.u{background:var(--s-urg);color:var(--s-urg-ink);font-size:10px}
 .cell.g{background:var(--s-done);color:var(--s-done-ink)}
 .cell.x{background:var(--s-na);color:var(--s-na-ink);border:1px dashed var(--line)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
@@ -98,7 +102,7 @@ footer{font-size:12.5px;color:var(--muted);padding-block:0 32px}
 <header>
   <div class="wrap">
     <div>
-      <div class="eyebrow" id="eyebrow">Отчёт · обновлено 18.11.2026</div>
+      <div class="eyebrow" id="eyebrow">Отчёт · обновлено 30.11.2026</div>
       <h1>Satu Melasti · готовность отделки и наполнения</h1>
     </div>
     <div class="hero">
@@ -121,32 +125,32 @@ footer{font-size:12.5px;color:var(--muted);padding-block:0 32px}
     <div id="detail" style="display:flex;flex-direction:column;gap:12px"></div>
   </div>
 </main>
-<footer><div class="wrap">Снимок статусов на 18.11.2026. Страница только для просмотра, обновляется по запросу.</div></footer>
+<footer><div class="wrap">Снимок статусов на 30.11.2026. Страница только для просмотра, обновляется по запросу.</div></footer>
 
 <script>
 (function(){
 "use strict";
-const DATA=[{"sec": "Подрядчики", "items": [{"n": "МЕП", "c": "ggggggwwwwww"}, {"n": "Окна, рамы, стекла", "c": "gggggooooooo"}, {"n": "Потолки", "c": "gpppppoooooo"}]}, {"sec": "Внутренние работы", "items": [{"n": "Штукатурка", "c": "ggggwwwwoooo"}, {"n": "Шпаклёвка", "c": "ggggwwoooooo"}, {"n": "Стяжка", "c": "ggggggwwoooo"}, {"n": "Покраска", "c": "gooooooooooo"}, {"n": "Декоративная штукатурка", "c": "gooooooooooo"}, {"n": "МЕП бокс-панели", "c": "pooooooooooo"}, {"n": "Лестницы, дерево", "c": "gooooooooooo"}, {"n": "Плитка, пол", "c": "gggggwoooooo"}, {"n": "Плитка, стены", "c": "gooooooooooo"}, {"n": "Стены, лайм-стоун ванны", "c": "gooooooooooo"}, {"n": "Потолки натяжные", "c": "gooooooooooo"}]}, {"sec": "Фасадные работы", "items": [{"n": "Штукатурка", "c": "ggggwwwwoooo"}, {"n": "Балкон, калёное стекло", "c": "gooooooooooo"}, {"n": "Камень 30×60", "c": "gwoooooooooo"}, {"n": "Подшивка крыши", "c": "gwwooooooooo"}, {"n": "Покраска подшивки крыши", "c": "gooooooooooo"}, {"n": "Дерево, фасад", "c": "oooooooooooo"}]}, {"sec": "Бассейны", "items": [{"n": "МЕП", "c": "gwwwwwoooogg"}, {"n": "Штукатурка", "c": "gggggggwwwoo"}, {"n": "Гидроизоляция", "c": "ggggggwwwwoo"}, {"n": "Плитка 10×10", "c": "gggwwooooooo"}, {"n": "Плитка 20×40", "c": "gwwwoooooooo"}, {"n": "МЕП: насосы, фильтры, лампы", "c": "wooooooooooo"}]}, {"sec": "Внешние работы", "items": [{"n": "Пулдек бангкирай/улин", "c": "wooooooooooo"}, {"n": "Вывод уровней дорог к проектным отметкам", "c": "wwwwwwwwwwww"}, {"n": "Зона бассейнов, бетон с уклоном и ступени", "c": "gooooooooooo"}, {"n": "Гаттер", "c": "wwwwwwwwwwww"}, {"n": "Дороги", "c": "oooooooooooo"}, {"n": "Озеленение и благоустройство", "c": "oooooooooooo"}, {"n": "Заборы вокруг вилл", "c": "gwoooooooooo"}, {"n": "Отделка заборов", "c": "gwoooooooooo"}, {"n": "Калитки входные", "c": "oooooooooooo"}, {"n": "Забор вокруг участка и въезд", "c": "oooooooooooo"}, {"n": "Молниезащита", "c": "pooooooooooo"}, {"n": "Заземление", "c": "gwwwoooooooo"}, {"n": "Септик главный", "c": "oooooooooooo"}, {"n": "Трассы труб к септикам", "c": "oooooooooooo"}, {"n": "Генератор", "c": "oooooooooooo"}]}, {"sec": "Внешние сети", "items": [{"n": "Водоснабжение вилл PPR", "c": "oooooooooooo"}, {"n": "Силовые кабели 1 фаза, трубы HDPE, автоматы", "c": "oooooooooooo"}, {"n": "Внешнее освещение", "c": "oooooooooooo"}]}, {"sec": "Наполнение", "items": [{"n": "Лампы балконы", "c": "gooooooooooo"}, {"n": "LED", "c": "wooooooooooo"}, {"n": "Двери", "c": "wooooooooooo"}, {"n": "Зеркала", "c": "oooooooooooo"}, {"n": "Двери скрытого монтажа", "c": "gooooooooooo"}, {"n": "Сантехника", "c": "gooooooooooo"}, {"n": "Водонагреватель 150 л", "c": "gooooooooooo"}, {"n": "Трапы", "c": "gooooooooooo"}, {"n": "Сифоны", "c": "wooooooooooo"}, {"n": "Душевые перегородки", "c": "oooooooooooo"}, {"n": "Унитазы", "c": "gooooooooooo"}, {"n": "Ротанговые светильники", "c": "wooooooooooo"}, {"n": "Мойка кухня", "c": "wooooooooooo"}, {"n": "Стоячая раковина терраццо", "c": "gooooooooooo"}, {"n": "Ванны", "c": "gooooooooooo"}, {"n": "Шторы, карнизы", "c": "wooooooooooo"}, {"n": "Мебель", "c": "wooooooooooo"}, {"n": "Декор, карвин-панели", "c": "wooooooooooo"}, {"n": "Ковры", "c": "oooooooooooo"}, {"n": "Вазы", "c": "oooooooooooo"}, {"n": "Матрасы", "c": "oooooooooooo"}, {"n": "Постельное бельё, полотенца, халаты, тапочки", "c": "wooooooooooo"}, {"n": "Посуда: тарелки, вилки, стаканы, бокалы", "c": "oooooooooooo"}, {"n": "Солнечные лежаки, зонтики", "c": "oooooooooooo"}]}, {"sec": "Бытовая техника", "items": [{"n": "Холодильники", "c": "wooooooooooo"}, {"n": "Плиты индукционные", "c": "wooooooooooo"}, {"n": "Чайники", "c": "oooooooooooo"}, {"n": "Кофемашины, фены, телевизоры", "c": "oooooooooooo"}, {"n": "Кондиционеры", "c": "wooooooooooo"}, {"n": "Вытяжные вентиляторы", "c": "gooooooooooo"}, {"n": "Модем, PoE-хаб, репитер", "c": "wooooooooooo"}, {"n": "Интернет, оптика", "c": "oooooooooooo"}, {"n": "Видеонаблюдение", "c": "oooooooooooo"}, {"n": "Счётчики PLN", "c": "oooooooooooo"}, {"n": "Огнетушители", "c": "oooooooooooo"}, {"n": "Датчики пожарной сигнализации", "c": "oooooooooooo"}]}, {"sec": "Стафф-рум", "items": [{"n": "Фасад: штукатурка", "c": "w"}, {"n": "Фасад: камень", "c": "o"}, {"n": "Окна, двери", "c": "o"}, {"n": "Подшивка крыши", "c": "o"}, {"n": "Плитка, пол", "c": "o"}, {"n": "Покраска стен", "c": "o"}, {"n": "МЕП", "c": "w"}, {"n": "Потолки гипс", "c": "o"}, {"n": "Фильтры промышленные", "c": "o"}]}, {"sec": "GWT", "items": [{"n": "МЕП", "c": "o"}, {"n": "Танки", "c": "o"}, {"n": "Крышка", "c": "o"}, {"n": "Насосная станция", "c": "o"}, {"n": "Пул-дек доска", "c": "o"}]}, {"sec": "Прочее", "items": [{"n": "Дип-клининг", "c": "o"}, {"n": "Передача в управляющую компанию", "c": "o"}, {"n": "SLF", "c": "o"}]}];
+const DATA=[{"sec": "Подрядчики", "items": [{"n": "МЕП", "c": "ggggggwwwwww"}, {"n": "Окна, рамы, стекла", "c": "gggggooooooo"}, {"n": "Потолки", "c": "gpppppoooooo"}]}, {"sec": "Внутренние работы", "items": [{"n": "Штукатурка", "c": "gggggwwooooo"}, {"n": "Шпаклёвка", "c": "ggggwwoooooo"}, {"n": "Стяжка", "c": "ggggggwwoooo"}, {"n": "Покраска", "c": "gooooooooooo"}, {"n": "Декоративная штукатурка", "c": "gooooooooooo"}, {"n": "МЕП бокс-панели", "c": "gooooooooooo"}, {"n": "Лестницы, дерево", "c": "gooooooooooo"}, {"n": "Плитка, пол", "c": "gggggwoooooo"}, {"n": "Плитка, стены", "c": "gooooooooooo"}, {"n": "Стены, лайм-стоун ванны", "c": "gooooooooooo"}, {"n": "Потолки натяжные", "c": "gppooooooooo"}]}, {"sec": "Фасадные работы", "items": [{"n": "Штукатурка", "c": "gggggwwwoooo"}, {"n": "Балкон, калёное стекло", "c": "gooooooooooo"}, {"n": "Камень 30×60", "c": "ggggwooooooo"}, {"n": "Подшивка крыши", "c": "gwwooooooooo"}, {"n": "Покраска подшивки крыши", "c": "gooooooooooo"}, {"n": "Дерево, фасад", "c": "oooooooooooo"}]}, {"sec": "Бассейны", "items": [{"n": "МЕП", "c": "gwwwwwwwwwww"}, {"n": "Штукатурка", "c": "gggggggggwww"}, {"n": "Гидроизоляция", "c": "gggggggggwoo"}, {"n": "Плитка 10×10", "c": "gggwwooooooo"}, {"n": "Плитка 20×40", "c": "gwwwoooooooo"}, {"n": "МЕП: насосы, фильтры, лампы", "c": "wooooooooooo"}]}, {"sec": "Внешние работы", "items": [{"n": "Пулдек бангкирай/улин", "c": "pooooooooooo"}, {"n": "Вывод уровней дорог к проектным отметкам", "c": "wwwwwwwwwwww"}, {"n": "Зона бассейнов, бетон с уклоном и ступени", "c": "gooooooooooo"}, {"n": "Гаттер", "c": "wwwwwwwwwwww"}, {"n": "Дороги", "c": "oooooooooooo"}, {"n": "Озеленение и благоустройство", "c": "oooooooooooo"}, {"n": "Заборы вокруг вилл", "c": "gwoooooooooo"}, {"n": "Отделка заборов", "c": "gwoooooooooo"}, {"n": "Калитки входные", "c": "oooooooooooo"}, {"n": "Забор вокруг участка и въезд", "c": "oooooooooooo"}, {"n": "Молниезащита", "c": "uuuuuuuuuuuu"}, {"n": "Заземление", "c": "gwwwoooooooo"}, {"n": "Септик главный", "c": "uuuuuuuuuuuu"}, {"n": "Трассы труб к септикам", "c": "uuuuuuuuuuuu"}, {"n": "Генератор", "c": "oooooooooooo"}]}, {"sec": "Внешние сети", "items": [{"n": "Водоснабжение вилл PPR", "c": "uuuuuuuuuuuu"}, {"n": "Силовые кабели 1 фаза, трубы HDPE, автоматы", "c": "uuuuuuuuuuuu"}, {"n": "Внешнее освещение", "c": "oooooooooooo"}]}, {"sec": "Наполнение", "items": [{"n": "Лампы балконы", "c": "gooooooooooo"}, {"n": "LED", "c": "wooooooooooo"}, {"n": "Двери", "c": "wooooooooooo"}, {"n": "Зеркала", "c": "uooooooooooo"}, {"n": "Двери скрытого монтажа", "c": "gpoooooooooo"}, {"n": "Сантехника", "c": "gpoooooooooo"}, {"n": "Водонагреватель 150 л", "c": "gpoooooooooo"}, {"n": "Трапы", "c": "gpoooooooooo"}, {"n": "Сифоны", "c": "wpoooooooooo"}, {"n": "Душевые перегородки", "c": "uooooooooooo"}, {"n": "Унитазы", "c": "gpoooooooooo"}, {"n": "Ротанговые светильники", "c": "wooooooooooo"}, {"n": "Мойка кухня", "c": "wooooooooooo"}, {"n": "Стоячая раковина терраццо", "c": "gpoooooooooo"}, {"n": "Ванны", "c": "gpoooooooooo"}, {"n": "Шторы, карнизы", "c": "wooooooooooo"}, {"n": "Мебель", "c": "wpoopoopoooo"}, {"n": "Декор, карвин-панели", "c": "wpoopoopoooo"}, {"n": "Ковры", "c": "oooooooooooo"}, {"n": "Вазы", "c": "oooooooooooo"}, {"n": "Матрасы", "c": "pooooooooooo"}, {"n": "Постельное бельё, полотенца, халаты, тапочки", "c": "wooooooooooo"}, {"n": "Посуда: тарелки, вилки, стаканы, бокалы", "c": "oooooooooooo"}, {"n": "Солнечные лежаки, зонтики", "c": "oooooooooooo"}]}, {"sec": "Бытовая техника", "items": [{"n": "Холодильники", "c": "wpoopoopoooo"}, {"n": "Плиты индукционные", "c": "wpoopoopoooo"}, {"n": "Чайники", "c": "oooooooooooo"}, {"n": "Кофемашины, фены, телевизоры", "c": "oooooooooooo"}, {"n": "Кондиционеры", "c": "wpoooooooooo"}, {"n": "Вытяжные вентиляторы", "c": "gooooooooooo"}, {"n": "Модем, PoE-хаб, репитер", "c": "wooooooooooo"}, {"n": "Интернет, оптика", "c": "upoooooooooo"}, {"n": "Видеонаблюдение", "c": "oooooooooooo"}, {"n": "Счётчики PLN", "c": "uooooooooooo"}, {"n": "Огнетушители", "c": "oooooooooooo"}, {"n": "Датчики пожарной сигнализации", "c": "pooooooooooo"}]}, {"sec": "Стафф-рум", "items": [{"n": "Фасад: штукатурка", "c": "w"}, {"n": "Фасад: камень", "c": "u"}, {"n": "Окна, двери", "c": "u"}, {"n": "Подшивка крыши", "c": "u"}, {"n": "Плитка, пол", "c": "o"}, {"n": "Покраска стен", "c": "o"}, {"n": "МЕП", "c": "w"}, {"n": "Потолки гипс", "c": "u"}, {"n": "Фильтры промышленные", "c": "o"}]}, {"sec": "GWT", "items": [{"n": "МЕП", "c": "u"}, {"n": "Танки", "c": "u"}, {"n": "Крышка", "c": "o"}, {"n": "Насосная станция", "c": "u"}, {"n": "Пул-дек доска", "c": "o"}]}, {"sec": "Прочее", "items": [{"n": "Дип-клининг", "c": "o"}, {"n": "Передача в управляющую компанию", "c": "o"}, {"n": "SLF", "c": "o"}]}];
 const U=["А1","А2","А3","А4","А5","А6","А7","А8","А9","А10","В1","В2"];
-const NAME={o:"Не начато",w:"В работе",p:"Ждёт оплаты",g:"Готово",x:"Не требуется"};
-const SHORT={o:"—",w:"идёт",p:"опл",g:"✓",x:"н/т"};
-const VAR={o:"--s-open",w:"--s-work",p:"--s-pay",g:"--s-done",x:"--s-na"};
+const NAME={o:"Не начато",u:"Срочно",w:"В работе",p:"Ждёт оплаты",g:"Готово",x:"Не требуется"};
+const SHORT={o:"—",u:"срочно",w:"идёт",p:"опл",g:"✓",x:"н/т"};
+const VAR={o:"--s-open",u:"--s-urg",w:"--s-work",p:"--s-pay",g:"--s-done",x:"--s-na"};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
 const cells=it=>it.c.length===1?[it.c]:it.c.split("");
-function tally(a){const r={g:0,w:0,p:0,o:0,t:0};a.forEach(s=>{if(s==="x")return;r.t++;r[s]++;});return r;}
+function tally(a){const r={g:0,w:0,p:0,u:0,o:0,t:0};a.forEach(s=>{if(s==="x")return;r.t++;r[s]++;});return r;}
 const pct=r=>r.t?Math.round(r.g/r.t*100):0;
-function bar(node,r){node.replaceChildren();[["g"],["p"],["w"]].forEach(([k])=>{const i=el("i");i.style.width=(r.t?r[k]/r.t*100:0)+"%";i.style.background="var("+VAR[k]+")";node.append(i);});}
+function bar(node,r){node.replaceChildren();[["g"],["p"],["w"],["u"]].forEach(([k])=>{const i=el("i");i.style.width=(r.t?r[k]/r.t*100:0)+"%";i.style.background="var("+VAR[k]+")";node.append(i);});}
 const all=[];DATA.forEach(s=>s.items.forEach(it=>all.push(...cells(it))));const T=tally(all);
 document.getElementById("pct").innerHTML="";const P=document.getElementById("pct");P.append(document.createTextNode(pct(T)+"%"));P.append(el("small",null,"готово"));
 bar(document.getElementById("bar"),T);
-const F=document.getElementById("facts");[["g","Готово",T.g],["p","Ждёт оплаты",T.p],["w","В работе",T.w],["o","Не начато",T.o]].forEach(([k,l,n])=>{const s=el("span");const d=el("span","dot");d.style.background="var("+VAR[k]+")";s.append(d,document.createTextNode(l+": "));s.append(el("b",null,String(n)));F.append(s);});
+const F=document.getElementById("facts");[["g","Готово",T.g],["u","Срочно",T.u],["p","Ждёт оплаты",T.p],["w","В работе",T.w],["o","Не начато",T.o]].forEach(([k,l,n])=>{const s=el("span");const d=el("span","dot");d.style.background="var("+VAR[k]+")";s.append(d,document.createTextNode(l+": "));s.append(el("b",null,String(n)));F.append(s);});
 F.append(el("span",null,"всего работ: "+T.t));
 const UN=document.getElementById("units");
 U.forEach((u,i)=>{const a=[];DATA.forEach(s=>s.items.forEach(it=>{if(it.c.length===12)a.push(it.c[i]);}));const r=tally(a);
   const t=el("div","ut");const h=el("div","h");h.append(el("span","u",u),el("span","p",pct(r)+"%"));const b=el("div","bar");bar(b,r);t.append(h,b);UN.append(t);});
 const SE=document.getElementById("secs");
 DATA.forEach(s=>{const a=[];s.items.forEach(it=>a.push(...cells(it)));const r=tally(a);const row=el("div","srow");const b=el("div","bar");bar(b,r);row.append(el("span","n",s.sec),b,el("span","v",pct(r)+"%"));SE.append(row);});
-const LG=document.getElementById("legend");["g","p","w","o"].forEach(k=>{const s=el("span");const d=el("span","dot");d.style.background="var("+VAR[k]+")";s.append(d,document.createTextNode(NAME[k]));LG.append(s);});
+const LG=document.getElementById("legend");["g","u","p","w","o"].forEach(k=>{const s=el("span");const d=el("span","dot");d.style.background="var("+VAR[k]+")";s.append(d,document.createTextNode(NAME[k]));LG.append(s);});
 const DT=document.getElementById("detail");
 DATA.forEach((s,si)=>{const a=[];s.items.forEach(it=>a.push(...cells(it)));const r=tally(a);
   const box=el("section","sec"+(si>1?" closed":""));const h=el("button","sec-h");h.type="button";h.setAttribute("aria-expanded",String(si<=1));
